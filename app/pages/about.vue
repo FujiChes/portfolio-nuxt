@@ -2,8 +2,13 @@
 <script setup>
 import { onMounted, nextTick } from 'vue'
 
-useHead({
-  title: 'About | Chester Besin'
+useSeoMeta({
+  title: 'About | Chester Besin',
+  description: 'Learn about Chester Besin, an aspiring UI/UX designer and software tester focused on building intuitive digital experiences.',
+  ogTitle: 'About Chester Besin',
+  ogDescription: 'Discover Chester Besin’s interests in human-centered UI/UX design and software quality assurance.',
+  ogType: 'website',
+  twitterCard: 'summary'
 })
 
 const tags = [

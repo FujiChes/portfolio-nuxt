@@ -1,12 +1,16 @@
 
 <script setup>
 import { reactive } from 'vue'
-import { useHead } from '#imports'
 import { useAnimateOnMount } from '~/composables/useAnimateOnMount'
 
 
-useHead({
-  title: 'Certificates | Chester Besin'
+useSeoMeta({
+  title: 'Certificates | Chester Besin',
+  description: 'View Chester Besin’s certificates in database systems and software engineering, including course details and verification links.',
+  ogTitle: 'Certificates | Chester Besin',
+  ogDescription: 'Course certificates in database systems and software engineering earned by Chester Besin.',
+  ogType: 'website',
+  twitterCard: 'summary'
 })
 
 const asset = useAsset()

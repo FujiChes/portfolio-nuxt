@@ -1,11 +1,29 @@
 
 <script setup>
-defineProps({
-  error: Object
+const props = defineProps({
+  error: {
+    type: Object,
+    default: () => ({})
+  }
 })
 
+const statusCode = computed(() => {
+  const code = Number(props.error?.statusCode)
+  return Number.isInteger(code) && code > 0 ? code : 500
+})
+
+const errorTitle = computed(() => statusCode.value === 404
+  ? 'Oops! Page Not Found.'
+  : statusCode.value >= 500
+    ? 'Something went wrong.'
+    : 'Unable to complete your request.')
+
+const errorDescription = computed(() => statusCode.value === 404
+  ? "The page you're looking for doesn't exist or may have been moved."
+  : 'An unexpected error occurred. Please try again or return to the home page.')
+
 useHead({
-  title: '404 | Page Not Found - Chester Besin'
+  title: computed(() => `${statusCode.value} | ${errorTitle.value} - Chester Besin`)
 })
 
 const goHome = () => {
@@ -32,16 +50,15 @@ const goHome = () => {
       </p>
 
       <h1 class="text-[140px] md:text-[220px] font-black leading-none tracking-tighter text-white">
-        4<span class="text-yellow-400">0</span>4
+        {{ statusCode }}
       </h1>
 
       <h2 class="text-white text-3xl md:text-4xl font-bold mt-6 mb-5">
-        Oops! Page Not Found.
+        {{ errorTitle }}
       </h2>
 
       <p class="text-gray-400 text-base md:text-lg leading-relaxed mb-10">
-        Looks like you've wandered into an unknown space.
-        The page you're looking for doesn't exist or may have been moved.
+        {{ errorDescription }}
       </p>
 
       <button

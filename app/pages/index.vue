@@ -1,8 +1,13 @@
 <script setup>
 import { useAnimateOnMount } from '~/composables/useAnimateOnMount'
 
-useHead({
-  title: 'Chester Besin | Home'
+useSeoMeta({
+  title: 'Chester Besin | Home',
+  description: 'Explore the portfolio of Chester Besin, focused on frontend development, UI/UX design, and modern web experiences.',
+  ogTitle: 'Chester Besin | Portfolio',
+  ogDescription: 'Frontend development, UI/UX design, and modern web experiences by Chester Besin.',
+  ogType: 'website',
+  twitterCard: 'summary'
 })
 
 // Keep your existing animation code below.

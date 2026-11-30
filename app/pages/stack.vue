@@ -1,5 +1,12 @@
 <script setup>
-useHead({ title: 'Tech Stack | Chester Besin' })
+useSeoMeta({
+  title: 'Tech Stack | Chester Besin',
+  description: 'Explore the web technologies, programming languages, and design tools Chester Besin uses, including JavaScript, Tailwind CSS, and Figma.',
+  ogTitle: 'Tech Stack | Chester Besin',
+  ogDescription: 'Languages and tools used by Chester Besin for frontend development and UI/UX design.',
+  ogType: 'website',
+  twitterCard: 'summary'
+})
 
 // To add a tool: add one more object here.
 //   icon -> a Font Awesome class string (with its colour class), or

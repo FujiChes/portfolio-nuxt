@@ -1,5 +1,12 @@
 <script setup>
-useHead({ title: 'Projects | Chester Besin' })
+useSeoMeta({
+  title: 'Projects | Chester Besin',
+  description: 'Explore selected UI/UX and frontend projects by Chester Besin, including design work, tools, and project details.',
+  ogTitle: 'Projects | Chester Besin',
+  ogDescription: 'Selected UI/UX and frontend projects by Chester Besin.',
+  ogType: 'website',
+  twitterCard: 'summary'
+})
 
 const asset = useAsset()
 

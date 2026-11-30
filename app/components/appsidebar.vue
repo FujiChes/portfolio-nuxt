@@ -4,7 +4,8 @@ const items = [
   { to: '/', label: 'Home', icon: 'fa-house' },
   { to: '/about', label: 'About Me', icon: 'fa-user' },
   { to: '/stack', label: 'Tech Stack', icon: 'fa-code' },
-  { to: '/certificates', label: 'Certificates', icon: 'fa-certificate' }
+  { to: '/certificates', label: 'Certificates', icon: 'fa-certificate' },
+  { to: '/projects', label: 'Projects', icon: 'fa-diagram-project' }
 ]
 
 const route = useRoute()
@@ -18,6 +19,7 @@ const isActive = (to) => {
 
 <template>
   <nav
+    aria-label="Main navigation"
     class="sidebar fixed bottom-0 left-0 w-full h-16
     lg:h-screen lg:w-20 lg:top-0 border-t lg:border-r
     lg:border-t-0 border-white/10 bg-[#050505]
@@ -40,6 +42,7 @@ const isActive = (to) => {
         :class="isActive(item.to)
           ? 'active text-yellow-400 bg-white/5'
           : 'text-gray-500 hover:text-yellow-400'"
+        :aria-current="isActive(item.to) ? 'page' : undefined"
       >
         <i :class="['fa-solid', item.icon, 'min-w-[20px] text-center']"></i>
 
