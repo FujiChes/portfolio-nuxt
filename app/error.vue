@@ -22,8 +22,13 @@ const errorDescription = computed(() => statusCode.value === 404
   ? "The page you're looking for doesn't exist or may have been moved."
   : 'An unexpected error occurred. Please try again or return to the home page.')
 
-useHead({
-  title: computed(() => `${statusCode.value} | ${errorTitle.value} - Chester Besin`)
+useSeoMeta({
+  title: computed(() => `${statusCode.value} | ${errorTitle.value} - Chester Besin`),
+  description: computed(() => errorDescription.value),
+  ogTitle: computed(() => `${statusCode.value} | ${errorTitle.value} - Chester Besin`),
+  ogDescription: computed(() => errorDescription.value),
+  ogType: 'website',
+  twitterCard: 'summary'
 })
 
 const goHome = () => {

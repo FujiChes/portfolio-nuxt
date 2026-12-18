@@ -103,7 +103,7 @@ useAnimateOnMount((anime) => {
           <div
             v-for="cert in certificates"
             :key="cert.id"
-            class="cert-card bg-white/[0.03] border border-white/5 rounded-3xl overflow-hidden"
+            class="card cert-card bg-transparent shadow-none border border-white/5 rounded-3xl overflow-hidden"
             @click="openModal(cert)"
           >
             <div class="shine"></div>

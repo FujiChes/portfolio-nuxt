@@ -66,7 +66,7 @@ useAnimateOnMount((anime) => {
           <div
             v-for="project in projects"
             :key="project.id"
-            class="proj-card bg-white/[0.03] border border-white/5 rounded-3xl overflow-hidden cursor-pointer"
+            class="card proj-card bg-transparent shadow-none border border-white/5 rounded-3xl overflow-hidden cursor-pointer"
             @click="openModal(project)"
           >
             <div class="shine"></div>

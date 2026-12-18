@@ -45,7 +45,7 @@ useAnimateOnMount((anime) => {
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div v-for="tech in stack" :key="tech.name" class="stack-item stack-card">
+        <div v-for="tech in stack" :key="tech.name" class="card stack-item stack-card bg-transparent shadow-none">
           <div class="icon-wrap">
             <i v-if="tech.icon" :class="tech.icon"></i>
             <img v-else :src="tech.img" :alt="tech.name" />

@@ -76,7 +76,8 @@ onBeforeUnmount(() => {
 <template>
   <div
     id="cert-modal"
-    :class="{ open }"
+    class="modal"
+    :class="{ open, 'modal-open': open }"
     :aria-hidden="!open"
     @click.self="emit('close')"
   >
