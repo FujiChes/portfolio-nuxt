@@ -21,17 +21,30 @@ const props = defineProps({
 const emit = defineEmits(['close'])
 
 const box = ref(null)
+const closeButton = ref(null)
 let animationInstance = null
+let previouslyFocusedElement = null
 
 // Animate the modal when it opens.
 watch(
   () => props.open,
   async (isOpen) => {
-    if (!isOpen) return
+    if (!isOpen) {
+      if (previouslyFocusedElement?.isConnected) {
+        previouslyFocusedElement.focus()
+      }
+      previouslyFocusedElement = null
+      return
+    }
 
+    previouslyFocusedElement = import.meta.client ? document.activeElement : null
     await nextTick()
 
     if (!box.value) return
+
+    if (import.meta.client) {
+      closeButton.value?.focus()
+    }
 
     try {
       const module = await import('animejs/lib/anime.es.js')
@@ -58,8 +71,31 @@ watch(
 )
 
 function onKey(event) {
-  if (event.key === 'Escape' && props.open) {
+  if (!props.open) return
+
+  if (event.key === 'Escape') {
+    event.preventDefault()
     emit('close')
+    return
+  }
+
+  if (event.key !== 'Tab' || !box.value) return
+
+  const focusable = box.value.querySelectorAll(
+    'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  )
+  const first = focusable[0]
+  const last = focusable[focusable.length - 1]
+
+  if (!first) {
+    event.preventDefault()
+    box.value.focus()
+  } else if (event.shiftKey && (document.activeElement === first || !box.value.contains(document.activeElement))) {
+    event.preventDefault()
+    last.focus()
+  } else if (!event.shiftKey && (document.activeElement === last || !box.value.contains(document.activeElement))) {
+    event.preventDefault()
+    first.focus()
   }
 }
 
@@ -87,8 +123,10 @@ onBeforeUnmount(() => {
       role="dialog"
       aria-modal="true"
       :aria-label="title || 'Image preview'"
+      tabindex="-1"
     >
       <button
+        ref="closeButton"
         type="button"
         class="close-btn"
         aria-label="Close preview"

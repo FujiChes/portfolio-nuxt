@@ -43,8 +43,9 @@ const isActive = (to) => {
           ? 'active text-yellow-400 bg-white/5'
           : 'text-gray-500 hover:text-yellow-400'"
         :aria-current="isActive(item.to) ? 'page' : undefined"
+        :aria-label="item.label"
       >
-        <i :class="['fa-solid', item.icon, 'min-w-[20px] text-center']"></i>
+        <i :class="['fa-solid', item.icon, 'min-w-[20px] text-center']" aria-hidden="true"></i>
 
         <span class="sidebar-text font-medium">
           {{ item.label }}

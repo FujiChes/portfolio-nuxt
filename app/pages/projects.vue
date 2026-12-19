@@ -86,6 +86,13 @@ useAnimateOnMount((anime) => {
                   <span class="text-white">{{ d.value }}</span>
                 </div>
               </div>
+              <button
+                type="button"
+                class="mt-6 self-start text-sm font-semibold text-yellow-400 underline underline-offset-4 hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-400 focus-visible:outline-offset-2"
+                @click.stop="openModal(project)"
+              >
+                Preview project
+              </button>
             </div>
           </div>
         </div>

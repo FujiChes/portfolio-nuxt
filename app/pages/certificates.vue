@@ -103,7 +103,7 @@ useAnimateOnMount((anime) => {
           <div
             v-for="cert in certificates"
             :key="cert.id"
-            class="card cert-card bg-transparent shadow-none border border-white/5 rounded-3xl overflow-hidden"
+            class="card cert-card cursor-pointer bg-transparent shadow-none border border-white/5 rounded-3xl overflow-hidden"
             @click="openModal(cert)"
           >
             <div class="shine"></div>
@@ -124,6 +124,13 @@ useAnimateOnMount((anime) => {
                     :class="d.accent ? 'text-yellow-400 font-bold' : d.small ? 'text-white text-xs' : 'text-white'"
                   >{{ d.value }}</span>
                 </div>
+                <button
+                  type="button"
+                  class="mt-6 self-start text-sm font-semibold text-yellow-400 underline underline-offset-4 hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-400 focus-visible:outline-offset-2"
+                  @click.stop="openModal(cert)"
+                >
+                  Preview certificate
+                </button>
               </div>
               <div class="mt-8" @click.stop>
                 <a
