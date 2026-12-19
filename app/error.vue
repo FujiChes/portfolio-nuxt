@@ -8,7 +8,7 @@ const props = defineProps({
 })
 
 const statusCode = computed(() => {
-  const code = Number(props.error?.statusCode)
+  const code = Number(props.error?.statusCode ?? props.error?.status)
   return Number.isInteger(code) && code > 0 ? code : 500
 })
 
