@@ -1,6 +1,7 @@
 
 <script setup>
 import { reactive } from 'vue'
+import { Database, Code2 } from '@lucide/vue'
 import { useAnimateOnMount } from '~/composables/useAnimateOnMount'
 
 
@@ -9,8 +10,10 @@ useSeoMeta({
   description: 'View Chester Besin’s certificates in database systems and software engineering, including course details and verification links.',
   ogTitle: 'Certificates | Chester Besin',
   ogDescription: 'Course certificates in database systems and software engineering earned by Chester Besin.',
+  ogImage: '/Images/database-cert.jpg',
   ogType: 'website',
-  twitterCard: 'summary'
+  twitterCard: 'summary_large_image',
+  twitterImage: '/Images/database-cert.jpg'
 })
 
 const asset = useAsset()
@@ -20,7 +23,7 @@ const certificates = [
     id: 'database',
     image: asset('Images/database-cert.jpg'),
     alt: 'Database Certificate',
-    icon: 'fa-database',
+    icon: Database,
     status: 'Completed',
     title: 'Introduction to Modern Database Systems',
     org: 'CS403 · Saylor University',
@@ -37,7 +40,7 @@ const certificates = [
     id: 'software',
     image: asset('Images/Software-cert.jpg'),
     alt: 'Software Engineering Certificate',
-    icon: 'fa-code',
+    icon: Code2,
     status: 'Completed',
     title: 'Software Engineering',
     org: 'CS302 · Saylor University',
@@ -112,7 +115,7 @@ useAnimateOnMount((anime) => {
             </div>
             <div class="p-8 flex flex-col h-full">
               <div class="w-14 h-14 rounded-2xl bg-yellow-400/10 flex items-center justify-center mb-6">
-                <i :class="['fa-solid', cert.icon, 'text-yellow-400 text-xl']"></i>
+                <component :is="cert.icon" class="h-6 w-6 text-yellow-400" aria-hidden="true" />
               </div>
               <span class="mb-5 text-[10px] uppercase tracking-[0.25em] text-yellow-400 border border-yellow-400/30 bg-yellow-400/10 px-3 py-1 rounded-full font-bold w-fit">{{ cert.status }}</span>
               <h3 class="text-white text-2xl font-bold mb-2">{{ cert.title }}</h3>

@@ -1,14 +1,37 @@
 <script setup>
+import { GitBranch, Paintbrush } from '@lucide/vue'
+
 useSeoMeta({
   title: 'Projects | Chester Besin',
   description: 'Explore selected UI/UX and frontend projects by Chester Besin, including design work, tools, and project details.',
   ogTitle: 'Projects | Chester Besin',
   ogDescription: 'Selected UI/UX and frontend projects by Chester Besin.',
+  ogImage: '/Images/photo1.jpg',
   ogType: 'website',
-  twitterCard: 'summary'
+  twitterCard: 'summary_large_image',
+  twitterImage: '/Images/photo1.jpg'
 })
 
 const asset = useAsset()
+
+const { data: githubData } = useFetch('https://api.github.com/users/FujiChes', {
+  key: 'github-profile',
+  lazy: true,
+  headers: {
+    Accept: 'application/vnd.github+json'
+  },
+  transform: (profile) => ({
+    publicRepos: profile.public_repos ?? 0,
+    followers: profile.followers ?? 0,
+    profileUrl: profile.html_url ?? 'https://github.com/FujiChes'
+  })
+})
+
+const githubProfile = computed(() => ({
+  publicRepos: githubData.value?.publicRepos ?? 3,
+  followers: githubData.value?.followers ?? 4,
+  profileUrl: githubData.value?.profileUrl ?? 'https://github.com/FujiChes'
+}))
 
 // To add a project: add one more object here.
 //   image   -> picture shown on the card
@@ -20,7 +43,7 @@ const projects = [
     image: '/Images/photo1.jpg',
     preview: '/Images/photo1.jpg',
     alt: 'Student Handbook Cover Design',
-    icon: 'fa-paintbrush',
+    icon: Paintbrush,
     tag: 'UI/UX Design',
     title: 'Student Handbook Cover Design',
     org: 'Charis Christian Institute · Design Suggestion',
@@ -62,6 +85,28 @@ useAnimateOnMount((anime) => {
           A collection of projects I've designed and built. Click any card to view an enlarged preview.
         </p>
 
+        <a
+          v-if="githubProfile"
+          :href="githubProfile.profileUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="proj-card mb-8 flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-5"
+        >
+          <span class="flex items-center gap-4">
+            <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-yellow-400/10 text-yellow-400">
+              <GitBranch class="h-6 w-6" aria-hidden="true" />
+            </span>
+            <span>
+              <span class="block text-sm font-bold text-white">GitHub Integration</span>
+              <span class="text-xs text-gray-500">Live public profile data</span>
+            </span>
+          </span>
+          <span class="flex gap-6 text-sm">
+            <span><strong class="text-yellow-400">{{ githubProfile.publicRepos }}</strong> repositories</span>
+            <span><strong class="text-yellow-400">{{ githubProfile.followers }}</strong> followers</span>
+          </span>
+        </a>
+
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div
             v-for="project in projects"
@@ -75,7 +120,7 @@ useAnimateOnMount((anime) => {
             </div>
             <div class="p-8 flex flex-col h-full">
               <div class="w-14 h-14 rounded-2xl bg-yellow-400/10 flex items-center justify-center mb-6">
-                <i :class="['fa-solid', project.icon, 'text-yellow-400 text-xl']"></i>
+                <component :is="project.icon" class="h-6 w-6 text-yellow-400" aria-hidden="true" />
               </div>
               <span class="mb-5 text-[10px] uppercase tracking-[0.25em] text-yellow-400 border border-yellow-400/30 bg-yellow-400/10 px-3 py-1 rounded-full font-bold w-fit">{{ project.tag }}</span>
               <h3 class="text-white text-2xl font-bold mb-2">{{ project.title }}</h3>

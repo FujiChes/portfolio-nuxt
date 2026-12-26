@@ -1,4 +1,6 @@
 <script setup>
+import { House } from '@lucide/vue'
+
 const route = useRoute()
 
 const pageNames = {
@@ -35,7 +37,7 @@ const currentPage = computed(() => pageNames[route.path] || 'Portfolio')
           to="/"
           class="btn btn-ghost btn-sm text-gray-300 hover:text-yellow-400"
         >
-          <i class="fa-solid fa-house" aria-hidden="true"></i>
+          <House class="h-4 w-4" aria-hidden="true" />
           <span>Home</span>
         </NuxtLink>
       </div>

@@ -3,7 +3,6 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
 
   css: [
-    '@fortawesome/fontawesome-free/css/all.min.css',
     '~/../assets/css/style.css'
   ],
 
@@ -18,6 +17,12 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'en' },
       title: 'Chester Besin',
+      meta: [
+        { property: 'og:image', content: '/Images/profile4.jpg' },
+        { property: 'og:image:alt', content: 'Chester Besin portfolio portrait' },
+        { name: 'twitter:image', content: '/Images/profile4.jpg' },
+        { name: 'twitter:card', content: 'summary_large_image' }
+      ],
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         {

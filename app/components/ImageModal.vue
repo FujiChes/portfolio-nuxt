@@ -7,6 +7,7 @@ import {
   onMounted,
   onBeforeUnmount
 } from 'vue'
+import { X, ExternalLink } from '@lucide/vue'
 
 const props = defineProps({
   open: { type: Boolean, default: false },
@@ -132,7 +133,7 @@ onBeforeUnmount(() => {
         aria-label="Close preview"
         @click="emit('close')"
       >
-        <i class="fa-solid fa-xmark"></i>
+        <X class="h-5 w-5" aria-hidden="true" />
       </button>
 
       <img
@@ -161,7 +162,7 @@ onBeforeUnmount(() => {
             class="border border-yellow-400/30 text-yellow-400 hover:bg-yellow-400/10 transition px-4 py-2 rounded-xl text-sm"
           >
             {{ linkLabel }}
-            <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+            <ExternalLink class="ml-1 inline h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       </div>

@@ -1,4 +1,5 @@
 <script setup>
+import { GitBranch, Share2 } from '@lucide/vue'
 import { useAnimateOnMount } from '~/composables/useAnimateOnMount'
 
 useSeoMeta({
@@ -6,11 +7,30 @@ useSeoMeta({
   description: 'Explore the portfolio of Chester Besin, focused on frontend development, UI/UX design, and modern web experiences.',
   ogTitle: 'Chester Besin | Portfolio',
   ogDescription: 'Frontend development, UI/UX design, and modern web experiences by Chester Besin.',
+  ogImage: '/Images/profile4.jpg',
   ogType: 'website',
-  twitterCard: 'summary'
+  twitterCard: 'summary_large_image',
+  twitterImage: '/Images/profile4.jpg'
 })
 
-// Keep your existing animation code below.
+useAnimateOnMount((anime) => {
+  anime({
+    targets: '.profile-wrapper',
+    opacity: [0, 1],
+    scale: [0.8, 1],
+    duration: 1000,
+    easing: 'easeOutExpo'
+  })
+
+  anime({
+    targets: '.hero-text > *',
+    opacity: [0, 1],
+    translateY: [30, 0],
+    delay: anime.stagger(120, { start: 300 }),
+    duration: 800,
+    easing: 'easeOutExpo'
+  })
+}, '.profile-wrapper, .hero-text > *')
 </script>
 
 <template>
@@ -99,7 +119,7 @@ useSeoMeta({
             class="social-btn w-14 h-14 rounded-2xl border border-white/10 bg-white/[0.03] flex items-center justify-center text-gray-300 hover:text-yellow-400 hover:border-yellow-400"
             aria-label="Facebook"
           >
-            <i class="fab fa-facebook-f text-lg"></i>
+            <Share2 class="h-5 w-5" aria-hidden="true" />
           </a>
 
           <a
@@ -109,7 +129,7 @@ useSeoMeta({
             class="social-btn w-14 h-14 rounded-2xl border border-white/10 bg-white/[0.03] flex items-center justify-center text-gray-300 hover:text-yellow-400 hover:border-yellow-400"
             aria-label="GitHub"
           >
-            <i class="fab fa-github text-lg"></i>
+            <GitBranch class="h-5 w-5" aria-hidden="true" />
           </a>
 
         </div>

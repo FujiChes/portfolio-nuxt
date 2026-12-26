@@ -1,14 +1,17 @@
 
 <script setup>
 import { onMounted, nextTick } from 'vue'
+import { Lightbulb } from '@lucide/vue'
 
 useSeoMeta({
   title: 'About | Chester Besin',
   description: 'Learn about Chester Besin, an aspiring UI/UX designer and software tester focused on building intuitive digital experiences.',
   ogTitle: 'About Chester Besin',
   ogDescription: 'Discover Chester Besin’s interests in human-centered UI/UX design and software quality assurance.',
+  ogImage: '/Images/profile3.jpg',
   ogType: 'website',
-  twitterCard: 'summary'
+  twitterCard: 'summary_large_image',
+  twitterImage: '/Images/profile3.jpg'
 })
 
 const tags = [
@@ -122,7 +125,7 @@ onMounted(async () => {
           <div class="floating-badge">
             <div class="flex items-center gap-4">
               <div class="w-14 h-14 rounded-2xl bg-yellow-400/10 flex items-center justify-center">
-                <i class="fa-solid fa-lightbulb text-yellow-400 text-xl"></i>
+                <Lightbulb class="h-6 w-6 text-yellow-400" aria-hidden="true" />
               </div>
               <div>
                 <h3 class="text-white font-bold text-lg">Creative Thinker</h3>

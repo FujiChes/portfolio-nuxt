@@ -1,5 +1,7 @@
 
 <script setup>
+import { House } from '@lucide/vue'
+
 const props = defineProps({
   error: {
     type: Object,
@@ -27,8 +29,10 @@ useSeoMeta({
   description: computed(() => errorDescription.value),
   ogTitle: computed(() => `${statusCode.value} | ${errorTitle.value} - Chester Besin`),
   ogDescription: computed(() => errorDescription.value),
+  ogImage: '/Images/profile4.jpg',
   ogType: 'website',
-  twitterCard: 'summary'
+  twitterCard: 'summary_large_image',
+  twitterImage: '/Images/profile4.jpg'
 })
 
 const goHome = () => {
@@ -70,7 +74,7 @@ const goHome = () => {
         @click="goHome"
         class="bg-yellow-400 hover:bg-yellow-300 text-black px-8 py-4 rounded-xl font-bold text-xs uppercase tracking-widest transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-yellow-400/20"
       >
-        <i class="fa-solid fa-house mr-2"></i>
+        <House class="mr-2 inline h-4 w-4" aria-hidden="true" />
         Back to Home
       </button>
 

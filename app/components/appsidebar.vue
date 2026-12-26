@@ -1,11 +1,13 @@
 
 <script setup>
+import { House, UserRound, Code2, Award, FolderKanban } from '@lucide/vue'
+
 const items = [
-  { to: '/', label: 'Home', icon: 'fa-house' },
-  { to: '/about', label: 'About Me', icon: 'fa-user' },
-  { to: '/stack', label: 'Tech Stack', icon: 'fa-code' },
-  { to: '/certificates', label: 'Certificates', icon: 'fa-certificate' },
-  { to: '/projects', label: 'Projects', icon: 'fa-diagram-project' }
+  { to: '/', label: 'Home', icon: House },
+  { to: '/about', label: 'About Me', icon: UserRound },
+  { to: '/stack', label: 'Tech Stack', icon: Code2 },
+  { to: '/certificates', label: 'Certificates', icon: Award },
+  { to: '/projects', label: 'Projects', icon: FolderKanban }
 ]
 
 const route = useRoute()
@@ -45,7 +47,7 @@ const isActive = (to) => {
         :aria-current="isActive(item.to) ? 'page' : undefined"
         :aria-label="item.label"
       >
-        <i :class="['fa-solid', item.icon, 'min-w-[20px] text-center']" aria-hidden="true"></i>
+        <component :is="item.icon" class="h-5 w-5 shrink-0" aria-hidden="true" />
 
         <span class="sidebar-text font-medium">
           {{ item.label }}
